@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>homebrew-vpn-tool Catalog</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 16px; background: #0b1020; color: #e6edf7; }
+    code, pre { background: #131b2e; border: 1px solid #263554; border-radius: 6px; padding: 2px 6px; }
+    pre { padding: 12px; overflow: auto; }
+    a { color: #38bdf8; }
+    .card { background: #131b2e; border: 1px solid #263554; border-radius: 10px; padding: 18px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>homebrew-vpn-tool</h1>
+  <p>Homebrew tap catalog for <a href="https://github.com/jdjdhdh82727/vpn-tool-node">vpn-tool</a> (<code>Formula/vpn-tool.rb</code> on <code>main</code>).</p>
+  <p>JSON index: <a href="./api/formula.json"><code>./api/formula.json</code></a></p>
+  <div id="catalog">Loading catalog...</div>
+  <script>
+    fetch("./api/formula.json")
+      .then((r) => r.json())
+      .then((items) => {
+        const el = document.getElementById("catalog");
+        el.innerHTML = items.map((f) => `
+          <div class="card">
+            <h2>${f.name} <code>v${f.versions.stable}</code></h2>
+            <p>${f.desc}</p>
+            <pre>${f.install_commands.direct}\n${f.install_commands.tap_and_trust}</pre>
+          </div>
+        `).join("");
+      })
+      .catch((err) => {
+        document.getElementById("catalog").textContent = "Failed to load api/formula.json: " + err.message;
+      });
+  </script>
+</body>
+</html>
