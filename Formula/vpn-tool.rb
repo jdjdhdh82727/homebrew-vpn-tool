@@ -4,6 +4,9 @@ class VpnTool < Formula
   version "1.0.0"
   license "MIT"
 
+  url "https://github.com/jdjdhdh82727/vpn-tool-node/releases/download/v1.0.0/vpn-tool-linux-amd64-1.0.0.tar.gz"
+  sha256 "d75df200f40bce59b28b23a8e3947a4f0602901c97756577c4abdd262d01d305"
+
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/jdjdhdh82727/vpn-tool-node/releases/download/v1.0.0/vpn-tool-darwin-arm64-1.0.0.tar.gz"
@@ -14,8 +17,20 @@ class VpnTool < Formula
     end
   end
 
+  on_linux do
+    if Hardware::CPU.arm?
+      url "https://github.com/jdjdhdh82727/vpn-tool-node/releases/download/v1.0.0/vpn-tool-linux-arm64-1.0.0.tar.gz"
+      sha256 "447c95a40bd6fc4b26c42db5e8b67304a21dfefba57cba444415891c19050171"
+    else
+      url "https://github.com/jdjdhdh82727/vpn-tool-node/releases/download/v1.0.0/vpn-tool-linux-amd64-1.0.0.tar.gz"
+      sha256 "d75df200f40bce59b28b23a8e3947a4f0602901c97756577c4abdd262d01d305"
+    end
+  end
+
   def install
     bin_candidates = [
+      "vpn-tool-linux-arm64",
+      "vpn-tool-linux-amd64",
       "vpn-tool-darwin-arm64",
       "vpn-tool-darwin-amd64",
       "vpn-tool"
